@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help Desk | UNEB UACE 2026 Candidate Support Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Candidate information and support</p>
+      <h1>UNEB UACE 2026 Candidate Support Portal</h1>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="timetable.html">Sample Timetable</a></li>
+          <li><a class="active" href="helpdesk.html">Help Desk</a></li>
+          <li><a href="malpractice.html">Malpractice</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <section class="content-section">
+      <h2>Candidate and parent help desk</h2>
+      <p>Complete the form below to demonstrate how a candidate or parent can submit an enquiry.
+      Fields marked with * are compulsory.</p>
+
+      <form id="enquiryForm">
+        <div class="form-group">
+          <label for="fullname">Full name *</label>
+          <input type="text" id="fullname" name="fullname" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email address *</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="telephone">Telephone number *</label>
+          <input type="tel" id="telephone" name="telephone" autocomplete="tel"
+                 pattern="[0-9+() -]{7,20}" title="Enter a valid telephone number." required>
+        </div>
+        <div class="form-group">
+          <label for="indexno">UACE index number</label>
+          <input type="text" id="indexno" name="indexno"
+                 pattern="UACE/2026/[0-9]{5}"
+                 title="Use the format UACE/2026/12345. Example only.">
+          <small>Pattern: UACE/2026/12345 — the prefix UACE/2026/ followed by exactly five digits.
+          This is a sample format for this prototype.</small>
+        </div>
+        <div class="form-group">
+          <label for="district">District *</label>
+          <select id="district" name="district" required>
+            <option value="">Select a district</option>
+            <option>Kampala</option>
+            <option>Wakiso</option>
+            <option>Mukono</option>
+            <option>Jinja</option>
+            <option>Gulu</option>
+            <option>Mbarara</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Who is making the enquiry? *</legend>
+          <label class="choice"><input type="radio" name="person" value="Candidate" required> Candidate</label>
+          <label class="choice"><input type="radio" name="person" value="Parent"> Parent</label>
+          <label class="choice"><input type="radio" name="person" value="School"> School representative</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Topic of enquiry (select at least one) *</legend>
+          <label class="choice"><input type="checkbox" name="topic" value="Timetable"> Timetable</label>
+          <label class="choice"><input type="checkbox" name="topic" value="Permitted items"> Permitted items</label>
+          <label class="choice"><input type="checkbox" name="topic" value="Examination centre"> Examination centre</label>
+          <label class="choice"><input type="checkbox" name="topic" value="Malpractice"> Malpractice</label>
+          <label class="choice"><input type="checkbox" name="topic" value="Results"> Results</label>
+          <label class="choice"><input type="checkbox" name="topic" value="Other"> Other</label>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="message">Your message *</label>
+          <textarea id="message" name="message" rows="6" required></textarea>
+        </div>
+        <button class="submit-button" type="submit">Submit enquiry</button>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <a class="button-link secondary-button" href="https://uneb.ac.ug" target="_blank" rel="noopener noreferrer">UNEB SITE</a>
+      <p class="small-note">Prototype notice: the form validates the information and displays a
+      confirmation in this browser. It does not transmit or store enquiries on a server.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Email: support@example.com | Telephone: +256 700 000 000</p>
+      <p>UNEB, Ntinda, Kampala, Uganda | © 2026 Candidate Support Portal.</p>
+    </div>
+  </footer>
+  <script>
+    const form = document.getElementById('enquiryForm');
+    const message = document.getElementById('formMessage');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const checkedTopics = form.querySelectorAll('input[name="topic"]:checked');
+      if (checkedTopics.length === 0) {
+        message.textContent = 'Please select at least one topic of enquiry.';
+        message.className = 'form-message error';
+        return;
+      }
+      message.textContent = 'Thank you. Your enquiry has passed the prototype form checks. No information has been sent to UNEB.';
+      message.className = 'form-message success';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
